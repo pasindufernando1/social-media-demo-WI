@@ -45,7 +45,7 @@ service /social\-media on httpDefaultListener {
             ]);
             check rabbitmqClient->publishMessage({
                 content: {
-                    "leaderId": id
+                    "leaderId": id.toString()
                 },
                 routingKey: "ballerina.social.media"
             });
